@@ -1,4 +1,4 @@
-// Cloudflare Pages Function (advanced mode) for zigshape.dev.
+// Cloudflare Pages Function (advanced mode) for the zigshape site.
 //
 // The site is a prerendered SvelteKit build: HTML, one Markdown twin per page
 // (/json-to-zig-struct.md, /index.md), /llms.txt and /llms-full.txt.  This
@@ -12,7 +12,8 @@
 //
 // Keep this file dependency-free: it is not part of the SvelteKit build.
 
-const SITE_ORIGIN = "https://zigshape.dev";
+// Canonical origin, kept in sync with SITE_URL in src/lib/seo.ts.
+const SITE_ORIGIN = "https://zigshape.eorlov.org";
 const LLMS_TXT = `${SITE_ORIGIN}/llms.txt`;
 
 // Lowercase substrings of the User-Agent values used by crawlers that feed

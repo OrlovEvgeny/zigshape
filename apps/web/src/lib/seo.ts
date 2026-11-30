@@ -2,7 +2,10 @@
 // title / description / path; everything derived (canonical, Open Graph,
 // JSON-LD) comes from here so it stays consistent.
 
-export const SITE_URL = "https://zigshape.dev";
+// Canonical origin. The Pages project serves zigshape.pages.dev as well;
+// everything canonical (links, sitemap, llms.txt, schema.org @ids, worker
+// Link header) points here. Change this one line when zigshape.dev is live.
+export const SITE_URL = "https://zigshape.eorlov.org";
 export const SITE_NAME = "zigshape";
 export const OG_IMAGE = `${SITE_URL}/og.png`;
 export const SERDE_URL = "https://github.com/OrlovEvgeny/serde.zig";

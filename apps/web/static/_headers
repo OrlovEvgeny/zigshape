@@ -1,0 +1,17 @@
+# Cloudflare Pages response headers.
+# Content-hashed SvelteKit assets are immutable; the llms.txt files are small
+# and change with a deploy, so they get a short cache and an open CORS policy
+# (agents fetch them from other origins).
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/_app/*
+  Cache-Control: public, max-age=31536000, immutable

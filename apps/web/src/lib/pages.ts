@@ -298,7 +298,7 @@ export const PAGES: LandingPage[] = [
     target: "serde-zig",
     preset: "api",
     name: "XML to serde.zig",
-    title: "XML to serde.zig Structs: xml_root, xml_attribute · zigshape",
+    title: "XML to serde.zig Structs: xml_root · zigshape",
     description:
       "Generate serde.zig structs from XML with xml_root for the document element and xml_attribute for attributes. Free, runs in your browser.",
     h1: "XML to serde.zig",
@@ -366,7 +366,7 @@ export const PAGES: LandingPage[] = [
     target: "plain",
     preset: "api",
     name: "ZON to Zig struct",
-    title: "ZON to Zig Struct: types for build.zig.zon and configs · zigshape",
+    title: "ZON to Zig Struct: build.zig.zon and configs · zigshape",
     description:
       "Generate Zig types for ZON files such as build.zig.zon or app configs. Enum literals become enums, tuples become slices; read them with std.zon.parse.",
     h1: "ZON to Zig struct",

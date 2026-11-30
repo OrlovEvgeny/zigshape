@@ -1,9 +1,12 @@
-import { SITE_URL } from "$lib/seo";
+import { robotsTxt } from "$lib/robots";
 
 export const prerender = true;
 
 export function GET() {
-  return new Response(`User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`, {
-    headers: { "Content-Type": "text/plain" },
+  return new Response(robotsTxt(), {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
+    },
   });
 }

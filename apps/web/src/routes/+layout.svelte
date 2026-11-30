@@ -83,6 +83,12 @@
       <nav aria-label="Converters">
         {#each PAGES as p (p.slug)}<a href="/{p.slug}">{p.name}</a>{/each}
       </nav>
+      <nav class="machine" aria-label="Machine-readable versions">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+        <a href="/index.md">Markdown</a>
+      </nav>
     </div>
   </footer>
 </div>
@@ -195,6 +201,16 @@
   .site-footer a {
     color: var(--text-2);
     text-decoration: none;
+  }
+  .machine {
+    flex-basis: 100%;
+    padding-top: 2px;
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .machine a {
+    color: var(--text-3);
   }
   .site-footer a:hover {
     color: var(--text);

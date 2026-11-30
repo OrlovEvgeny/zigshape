@@ -1,42 +1,81 @@
 <script lang="ts">
   import Playground from "$lib/Playground.svelte";
   import Seo from "$lib/Seo.svelte";
+  import { HOME_FAQ, HOME_FEATURES, HOME_H1, HOME_LEDE, HOME_STEPS } from "$lib/home";
   import { PAGES } from "$lib/pages";
-  import { SERDE_URL, softwareApplication, website } from "$lib/seo";
+  import {
+    faqPage,
+    howTo,
+    organization,
+    person,
+    SERDE_URL,
+    softwareApplication,
+    webPage,
+    website,
+  } from "$lib/seo";
+
+  const title = "Zig Struct Generator: JSON, YAML, TOML, XML, CSV · zigshape";
+  const description =
+    "Paste JSON, YAML, TOML, XML, CSV, ZON or TOON and get idiomatic Zig structs for std.json or serde.zig, with every type decision explained. Free, runs in your browser.";
+
+  const schema = [
+    website(),
+    organization(),
+    person(),
+    webPage({ name: title, path: "/", description }),
+    softwareApplication(),
+    howTo({
+      name: "Generate a Zig struct from a data sample",
+      path: "/",
+      steps: HOME_STEPS.map((s) => `${s.title} — ${s.body}`),
+    }),
+    faqPage(HOME_FAQ),
+  ];
 </script>
 
 <Seo
-  title="zigshape: Generate Zig Structs from JSON, YAML, TOML, XML"
-  description="Paste JSON, YAML, TOML, XML, CSV, ZON or TOON and get idiomatic Zig structs for std.json or serde.zig, with every type decision explained. Runs in your browser."
+  {title}
+  {description}
   path="/"
-  schema={[website(), softwareApplication()]}
+  mdPath="/index.md"
+  keywords={[
+    "zig struct generator",
+    "json to zig",
+    "yaml to zig",
+    "toml to zig",
+    "xml to zig",
+    "csv to zig",
+    "zon to zig",
+    "serde.zig",
+    "std.json",
+  ]}
+  {schema}
 />
 
 <main class="page">
   <header class="intro">
-    <h1>Zig structs from real-world data</h1>
-    <p>
-      Paste JSON, YAML, TOML, XML, CSV, ZON or TOON. zigshape infers types across every sample, explains each
-      decision, and emits structs for <code>std.json</code> or
-      <a href={SERDE_URL} target="_blank" rel="noopener noreferrer">serde.zig</a>.
-    </p>
+    <h1>{HOME_H1}</h1>
+    <p>{@html HOME_LEDE}</p>
   </header>
 
   <Playground />
 
-  <section class="prose features" aria-label="Features">
-    <div>
-      <h2>Inference across samples</h2>
-      <p>Add several payloads of the same shape. Fields missing or null in any of them become optional, and integer widths fit the observed range.</p>
-    </div>
-    <div>
-      <h2>Every decision explained</h2>
-      <p>The field table shows how often each key appeared, which value kinds were seen, and where it sits in the input. Override any type in place.</p>
-    </div>
-    <div>
-      <h2>Output that parses</h2>
-      <p>Plain structs keep wire names for <code>std.json</code>; serde.zig structs get <code>rename_all</code>, aliases and tagged unions. Both read your samples back.</p>
-    </div>
+  <section class="prose features" aria-label="Why zigshape">
+    {#each HOME_FEATURES as feature (feature.title)}
+      <div>
+        <h2>{feature.title}</h2>
+        <p>{@html feature.body}</p>
+      </div>
+    {/each}
+  </section>
+
+  <section class="prose how" aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <ol>
+      {#each HOME_STEPS as step (step.title)}
+        <li><strong>{step.title}</strong> — {@html step.body}</li>
+      {/each}
+    </ol>
   </section>
 
   <section class="converters" aria-labelledby="converters">
@@ -50,6 +89,20 @@
       {/each}
     </ul>
   </section>
+
+  <section class="prose faq-section" aria-labelledby="faq">
+    <h2 id="faq">Questions</h2>
+    <dl class="faq">
+      {#each HOME_FAQ as item (item.q)}
+        <dt>{item.q}</dt>
+        <dd>{@html item.a}</dd>
+      {/each}
+    </dl>
+    <p class="more">
+      The same pipeline ships as a CLI (<code>--report</code> and <code>--check-drift</code> for schema CI) and as a
+      VS Code extension. The serde-zig output targets <a href={SERDE_URL} target="_blank" rel="noopener noreferrer">serde.zig</a> 1.2.3.
+    </p>
+  </section>
 </main>
 
 <style>
@@ -62,6 +115,16 @@
   .features p {
     margin: 0;
     font-size: 13px;
+  }
+  .how {
+    margin-top: 32px;
+  }
+  .how ol {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .how li {
+    margin-top: 6px;
   }
   .converters {
     margin-top: 36px;
@@ -101,5 +164,27 @@
     color: var(--text-3);
     font-family: var(--font-mono);
     font-size: 11.5px;
+  }
+  .faq-section {
+    margin-top: 36px;
+  }
+  .faq {
+    margin: 0;
+  }
+  .faq dt {
+    margin-top: 14px;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .faq dt:first-child {
+    margin-top: 0;
+  }
+  .faq dd {
+    margin: 4px 0 0;
+  }
+  .more {
+    margin-top: 18px;
+    color: var(--text-2);
+    font-size: 13px;
   }
 </style>

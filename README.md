@@ -152,6 +152,24 @@ The output panel's **More** menu exposes four output variants that match the CLI
 
 Per-format landing pages (`/json-to-zig-struct`, `/csv-to-zig-struct`, `/zon-to-zig-struct`, ... ) are generated from `apps/web/src/lib/pages.ts`, which also drives the sitemap, the footer and each page's FAQ / breadcrumb structured data.
 
+## Machine-readable output (LLMs, SEO, GEO)
+
+Every page has a Markdown twin at the same path plus `.md`, and AI crawlers are
+served that Markdown directly:
+
+| Path | What it is |
+|------|------------|
+| `/llms.txt` | index of every converter, in the [llms.txt](https://llmstxt.org) format |
+| `/llms-full.txt` | the whole site in one Markdown file |
+| `/<slug>.md`, `/index.md` | Markdown mirror of each page (lede, decisions, sample, FAQ, related) |
+| `/robots.txt` | search and AI crawlers listed explicitly, with content signals |
+
+`apps/web/pages/_worker.js` is copied into the build output as a Cloudflare
+Pages Function, so a request from `GPTBot`, `ClaudeBot`, `PerplexityBot` and
+friends (or any client sending `Accept: text/markdown`) receives the Markdown
+twin instead of the JavaScript shell. Search engines still get the prerendered
+HTML. See `docs/agent-access.md` for the full map and verification commands.
+
 ## VS Code extension
 
 `apps/vscode/` ships three commands:

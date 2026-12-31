@@ -327,11 +327,9 @@ function detectEnumConvention(variants: EnumDeclVariant[]): Convention | null {
   return null;
 }
 
-/** Field types the generated file declares that serde.zig 1.2 can't
- *  deserialize, as diagnostics.  Checked against serde.zig 1.2.3:
+/** Compatibility diagnostics for field types in generated serde code:
  *  - `std.json.Value` holds an allocator, which serde.zig can't construct.
- *  - `[]u8` and `[:0]const u8` fail to compile: every string kind is read
- *    through `deserializeString`, which returns `[]const u8`.
+ *  - Sentinel strings still fail to compile; mutable slices do not.
  *  - `serde.Value` is built from typed values, not parsed from input: a
  *    field of that type accepts null and nothing else. */
 export function serdeCompatWarnings(result: NormalizeResult): Diagnostic[] {
@@ -363,10 +361,9 @@ export function serdeCompatWarnings(result: NormalizeResult): Diagnostic[] {
           `std.json.Value at ${path} can't be deserialized by serde.zig; use serde.Value (--unknown serde-value)`);
         return;
       case "string":
-        if (t.repr === "mut" || t.repr === "sentinel") {
-          const name = t.repr === "mut" ? "[]u8" : "[:0]const u8";
+        if (t.repr === "sentinel") {
           report(path, "serde.unsupported_string",
-            `${name} at ${path} doesn't compile with serde.zig 1.2, which reads strings as []const u8; use --strings slice`);
+            `[:0]const u8 at ${path} requires a sentinel that serde.zig does not supply; use --strings slice`);
         }
         return;
       case "raw":

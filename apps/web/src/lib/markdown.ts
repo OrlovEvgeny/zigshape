@@ -1,3 +1,5 @@
+import { SERDE_ZIG_VERSION } from "@zigshape/core";
+
 // Markdown mirrors of every page, plus the two llms.txt files.
 //
 // The same records that drive the HTML pages (pages.ts, home.ts) drive these
@@ -282,7 +284,7 @@ export function llmsTxt(): string {
     "",
     "## Reference",
     "",
-    `- [serde.zig](${SERDE_URL}): the deserialization library the serde-zig target emits for (version 1.2.3).`,
+    `- [serde.zig](${SERDE_URL}): the deserialization library the serde-zig target emits for (version ${SERDE_ZIG_VERSION}).`,
     `- [Inference rules](${SITE_URL}/json-to-zig-struct.md): optional fields, integer widths, maps, enums and tagged unions, explained per decision.`,
     "",
     "## Optional",
@@ -299,7 +301,7 @@ export function llmsFullTxt(): string {
     "",
     `> Complete Markdown text of ${SITE_URL}, generated from the same records as the HTML pages on ${SITE_UPDATED}.`,
     "",
-    `Formats: ${ALL_FORMATS_TEXT}. Targets: plain Zig (\`std.json\`, \`std.zon\`) and serde.zig 1.2.3.`,
+    `Formats: ${ALL_FORMATS_TEXT}. Targets: plain Zig (\`std.json\`, \`std.zon\`) and serde.zig ${SERDE_ZIG_VERSION}.`,
     `Index: ${SITE_URL}/llms.txt · Sitemap: ${SITE_URL}/sitemap.xml`,
     "",
   ].join("\n");

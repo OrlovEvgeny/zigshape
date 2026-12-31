@@ -115,6 +115,6 @@ describe("emitBuildSnippet", () => {
     const s = emitBuildSnippet("serde-zig");
     expect(s).toContain('b.dependency("serde"');
     expect(s).toContain('addImport("serde", serde_dep.module("serde"))');
-    expect(s).toContain("zig fetch --save https://github.com/OrlovEvgeny/serde.zig/archive/refs/tags/v1.2.3.tar.gz");
+    expect(s).toContain("zig fetch --save https://github.com/OrlovEvgeny/serde.zig/archive/refs/tags/v1.3.1.tar.gz");
   });
 });

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { SERDE_ZIG_VERSION } from "@zigshape/core";
   import Playground from "$lib/Playground.svelte";
   import Seo from "$lib/Seo.svelte";
   import { HOME_FAQ, HOME_FEATURES, HOME_H1, HOME_LEDE, HOME_STEPS } from "$lib/home";
@@ -100,7 +101,7 @@
     </dl>
     <p class="more">
       The same pipeline ships as a CLI (<code>--report</code> and <code>--check-drift</code> for schema CI) and as a
-      VS Code extension. The serde-zig output targets <a href={SERDE_URL} target="_blank" rel="noopener noreferrer">serde.zig</a> 1.2.3.
+      VS Code extension. The serde-zig output targets <a href={SERDE_URL} target="_blank" rel="noopener noreferrer">serde.zig</a> {SERDE_ZIG_VERSION}.
     </p>
   </section>
 </main>

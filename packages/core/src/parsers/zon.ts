@@ -27,7 +27,7 @@ export function parseZon(input: string, sampleIndex: number): ParseResult {
     if (unsupported.length > 0) {
       diagnostics.warn(
         "parse.zon_serde_compat",
-        `This ZON uses ${unsupported.join(", ")}: valid for std.zon.parse, but serde.zig 1.2.3's ZON reader rejects them`,
+        `This ZON uses ${unsupported.join(", ")}: valid for std.zon.parse, but check support in your serde.zig release`,
         { src: { sample: sampleIndex, offset: 0, length: input.length } },
       );
     }

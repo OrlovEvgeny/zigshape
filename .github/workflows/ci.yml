@@ -39,6 +39,15 @@ jobs:
       - name: Test apps/web/
         run: bun test apps/web/
 
+      - name: Compile and run generated consumers (Zig 0.17.1)
+        timeout-minutes: 10
+        run: |
+          archive="$RUNNER_TEMP/zig-x86_64-linux-0.17.1.tar.xz"
+          curl -fsSL --retry 2 "https://ziglang.org/download/0.17.1/${archive##*/}" -o "$archive"
+          echo "3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a  $archive" | sha256sum --check
+          tar -xf "$archive" -C "$RUNNER_TEMP"
+          PATH="$RUNNER_TEMP/zig-x86_64-linux-0.17.1:$PATH" bash scripts/test-generated-consumer.sh
+
   deploy:
     name: build + deploy to Cloudflare Pages
     needs: test

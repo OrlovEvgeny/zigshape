@@ -3,7 +3,7 @@ import type { Format } from "../parsers/types";
 export type SnippetTarget = "plain" | "serde-zig";
 
 /** serde.zig release the snippets are written against. */
-export const SERDE_ZIG_VERSION = "1.2.3";
+export const SERDE_ZIG_VERSION = "1.3.1";
 
 /** Module name that lives under `serde.<module>` in serde.zig per format. */
 const SERDE_MODULE: Record<Format, string> = {
@@ -159,7 +159,7 @@ export function emitBuildSnippet(target: SnippetTarget): string {
     "//   const serde_dep = b.dependency(\"serde\", .{ .target = target, .optimize = optimize });",
     "//   exe.root_module.addImport(\"serde\", serde_dep.module(\"serde\"));",
     "//",
-    "// serde.zig supports Zig 0.15.2, 0.16.0 and 0.17.0.",
+    "// serde.zig supports Zig 0.15.2, 0.16.0 and 0.17.1.",
     "",
   ].join("\n");
 }

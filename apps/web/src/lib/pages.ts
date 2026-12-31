@@ -2,7 +2,7 @@
 // visible copy, the FAQ (and its FAQPage schema), the sitemap and the
 // footer.  Answers and bullets may contain inline <code>/<a> markup.
 
-import type { Format } from "@zigshape/core";
+import { SERDE_ZIG_VERSION, type Format } from "@zigshape/core";
 import type { Example } from "./examples";
 import type { PresetId } from "./presets";
 
@@ -128,7 +128,7 @@ export const PAGES: LandingPage[] = [
       },
       {
         q: "Which serde.zig version does the output target?",
-        a: "serde.zig 1.2.3, which supports Zig 0.15.2, 0.16 and 0.17. The <em>More</em> menu copies the <code>zig fetch</code> command for that release.",
+        a: `serde.zig ${SERDE_ZIG_VERSION}, which supports Zig 0.15.2, 0.16.0 and 0.17.1. The <em>More</em> menu copies the <code>zig fetch</code> command for that release.`,
       },
       {
         q: "What happens with fields whose type can't be inferred?",
@@ -313,7 +313,7 @@ export const PAGES: LandingPage[] = [
     faq: [
       {
         q: "Does serde.zig read mixed content?",
-        a: "No. serde.zig 1.2.3 skips text in an element that also has attributes or children, so zigshape makes that field optional and adds a note.",
+        a: "Not reliably. For an element with attributes or children, zigshape makes its text field optional and adds a note.",
       },
     ],
     related: ["xml-to-zig-struct", "toon-to-zig-struct", "json-to-serde-zig"],
@@ -392,7 +392,7 @@ export const PAGES: LandingPage[] = [
       "<code>.{ .field = value }</code> becomes a struct, <code>.{ a, b }</code> a slice.",
       "Enum literals become an enum whose variants keep their exact spelling.",
       "Hex, octal and binary integers, character literals and <code>\\\\</code> multiline strings are all understood.",
-      "With the serde.zig target, zigshape warns about comments, non-decimal integers and multiline strings, which serde.zig 1.2.3's ZON reader rejects.",
+      "With the serde.zig target, zigshape warns about comments, non-decimal integers and multiline strings, so check these inputs with your installed serde.zig release.",
     ],
     faq: [
       {

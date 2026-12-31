@@ -1,8 +1,8 @@
 # zigshape
 
-Zig schema/struct generator for real-world data formats. Generates Zig structs from JSON, NDJSON, YAML, TOML, XML, CSV, ZON and TOON that `std.json` (plain target) or [serde.zig](https://github.com/OrlovEvgeny/serde.zig) 1.2.3 (serde-zig target) parse as-is. Web playground + CLI + VS Code extension.
+Zig schema/struct generator for real-world data formats. Generates Zig structs from JSON, NDJSON, YAML, TOML, XML, CSV, ZON and TOON that `std.json` (plain target) or [serde.zig](https://github.com/OrlovEvgeny/serde.zig) 1.3.1 (serde-zig target) parse as-is. Web playground + CLI + VS Code extension.
 
-> **Status: serde.zig 1.2.3 compatible output, CSV / ZON / TOON inputs, std.json-parseable plain target.**
+> **Status: serde.zig 1.3.1 compatible output, CSV / ZON / TOON inputs, std.json-parseable plain target.**
 
 ## Layout
 
@@ -36,13 +36,13 @@ Auto-detection covers every format; pass `--format` to override.
 - **plain** — `std.json`-compatible: field names are the wire keys (`@"first-name"` when needed), maps are `std.json.ArrayHashMap(V)`, no alias merging, fallback `std.json.Value`. `--field-names snake_case` restores converted names if you map them yourself.
 - **serde-zig** — snake_case fields with a `pub const serde = .{ ... }` block (`rename_all`, `rename`, `alias`, `flatten`, `skip`, `tag`, `xml_root`, ...), written with enum literals (`.rename_all = .camel_case`) because a reference to the `serde` module inside a struct that declares `pub const serde` doesn't compile. Maps are `std.StringHashMap(V)`, fallback `?serde.Value`.
 
-### serde.zig 1.2.3 limitations zigshape warns about
+### serde-zig target limitations zigshape warns about
 
 - `std.json.Value` fields can't be deserialized (`serde.unsupported_json_value`).
-- `[]u8` / `[:0]const u8` fields don't compile: every string is read as `[]const u8` (`serde.unsupported_string`).
+- `[]u8` strings can be parsed and modified. Sentinel-terminated `[:0]const u8` fields still fail to compile (`serde.unsupported_string`).
 - `serde.Value` is built from typed values, not parsed from input: such a field accepts only `null` (`serde.value_null_only` / `serde.value_unparseable`).
-- The ZON reader rejects comments, non-decimal integers and multiline strings (`parse.zon_serde_compat`).
-- XML text next to attributes or children is skipped (optional `value` field, see above).
+- zigshape warns on ZON comments, non-decimal integers and multiline strings (`parse.zon_serde_compat`).
+- For XML text next to attributes or children, zigshape makes the `value` field optional; do not rely on mixed text being retained.
 - `std.ArrayList` has no built-in mapping in serde.zig or std.json (`normalize.arraylist_unparseable`).
 
 ## Develop

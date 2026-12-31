@@ -117,8 +117,8 @@ describe("serdeCompatWarnings", () => {
     expect(w).toEqual([expect.objectContaining({ code: "serde.value_unparseable", severity: "warning" })]);
   });
 
-  test("[]u8 and [:0]const u8 strings are flagged", () => {
-    expect(run('{"a": "x"}', { strings: "mut" }).map((d) => d.code)).toEqual(["serde.unsupported_string"]);
+  test("mutable strings work; sentinel strings are still flagged", () => {
+    expect(run('{"a": "x"}', { strings: "mut" }).map((d) => d.code)).toEqual([]);
     expect(run('{"a": "x"}', { strings: "sentinel" }).map((d) => d.code)).toEqual(["serde.unsupported_string"]);
   });
 

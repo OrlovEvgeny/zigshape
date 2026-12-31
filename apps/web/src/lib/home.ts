@@ -1,3 +1,5 @@
+import { SERDE_ZIG_VERSION } from "@zigshape/core";
+
 // Home-page copy shared by the rendered page (and its FAQPage schema) and the
 // Markdown mirror (/index.md).  Keeping one record means the HTML, the JSON-LD
 // and what an AI crawler reads can't drift apart.
@@ -64,7 +66,7 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     q: "Which Zig version does the generated code target?",
-    a: "The plain target emits ordinary structs, maps and unions that current Zig releases parse with <code>std.json</code> and <code>std.zon</code>. The serde-zig target matches serde.zig 1.2.3, which supports Zig 0.15.2, 0.16 and 0.17.",
+    a: `The plain target emits ordinary structs, maps and unions that current Zig releases parse with <code>std.json</code> and <code>std.zon</code>. The serde-zig target matches serde.zig ${SERDE_ZIG_VERSION}, which supports Zig 0.15.2, 0.16.0 and 0.17.1.`,
   },
   {
     q: "How do I generate one struct from several API responses?",
